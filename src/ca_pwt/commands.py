@@ -433,7 +433,7 @@ def import_policies_cmd(
             ctx,
             "output_file",
             input_file,
-            lambda: click.prompt("The input file", type=click.Path(exists=True)),
+            lambda: str(click.prompt("The input file", type=click.Path(exists=True))),
         )
         lookup_cache_file = _get_from_ctx_if_none(ctx, "lookup_cache_file", lookup_cache_file)
         click.echo(f"Input file: {input_file}; Lookup cache file: {lookup_cache_file}")
