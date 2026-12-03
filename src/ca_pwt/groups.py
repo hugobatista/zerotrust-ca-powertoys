@@ -1,3 +1,5 @@
+import json
+
 import requests
 import logging
 from ca_pwt.helpers.graph_api import APIResponse, EntityAPI, _REQUEST_TIMEOUT, DuplicateActionEnum, _HTTP_NOT_FOUND
@@ -29,8 +31,6 @@ class GroupsAPI(EntityAPI):
 def load_groups(input_file: str) -> list[dict]:
     """Loads groups from the specified file.
     It also cleans up the dictionary to remove unnecessary elements."""
-    import json
-
     with open(input_file) as f:
         _logger.info(f"Reading groups from file {input_file}...")
 
@@ -41,8 +41,6 @@ def load_groups(input_file: str) -> list[dict]:
 
 def save_groups(groups: list[dict], output_file: str):
     """Saves groups to the specified file."""
-    import json
-
     with open(output_file, "w") as f:
         _logger.info(f"Writing groups to file {output_file}...")
         f.write(json.dumps(groups, indent=4))

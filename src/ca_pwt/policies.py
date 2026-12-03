@@ -1,3 +1,4 @@
+import json
 import logging
 from ca_pwt.helpers.utils import remove_element_from_dict, cleanup_odata_dict, ensure_list
 from ca_pwt.helpers.graph_api import EntityAPI, DuplicateActionEnum
@@ -17,8 +18,6 @@ class PoliciesAPI(EntityAPI):
 def load_policies(input_file: str) -> list[dict]:
     """Loads policies from the specified file.
     It also cleans up the dictionary to remove unnecessary elements."""
-    import json
-
     with open(input_file) as f:
         _logger.info(f"Reading policies from file {input_file}...")
 
@@ -28,8 +27,6 @@ def load_policies(input_file: str) -> list[dict]:
 
 def save_policies(policies: list[dict], output_file: str):
     """Saves policies to the specified file."""
-    import json
-
     with open(output_file, "w") as f:
         _logger.info(f"Writing policies to file {output_file}...")
         f.write(json.dumps(policies, indent=4))

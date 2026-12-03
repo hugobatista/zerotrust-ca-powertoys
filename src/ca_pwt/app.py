@@ -1,3 +1,5 @@
+import logging
+
 import click
 from ca_pwt.commands import (
     export_policies_cmd,
@@ -36,8 +38,6 @@ def cli(ctx: click.Context, access_token: str, log_level: str):
     ctx.ensure_object(dict)
     # persist the access token in the context for use in subcommands
     ctx.obj["access_token"] = access_token
-
-    import logging
 
     logging.basicConfig(level=log_level)
     pass

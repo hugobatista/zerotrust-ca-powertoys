@@ -1,6 +1,6 @@
 import click
 import logging
-from sys import exit
+import sys
 from ca_pwt.authentication import acquire_token
 from typing import Callable, Any
 from ca_pwt.policies import (
@@ -91,7 +91,7 @@ def _exit_with_exception(exception: Exception, exit_code: int = 1, fg: str = "re
             fg=fg,
         )
     finally:
-        exit(exit_code)
+        sys.exit(exit_code)
 
 
 def _get_from_ctx_if_none(
@@ -106,7 +106,7 @@ def _get_from_ctx_if_none(
     ctx.ensure_object(dict)
     if value:
         return value
-    elif ctx_key in ctx.obj and ctx.obj[ctx_key]:
+    elif ctx.obj.get(ctx_key):
         return ctx.obj[ctx_key]
     else:
         result = ctx.invoke(invoke_func, **kwargs)
@@ -165,7 +165,7 @@ def _get_from_ctx_if_none(
     is_flag=True,
     help="Indicates if the access token should be output to the console",
 )
-def acquire_token_cmd(
+def acquire_token_cmd(  # noqa: PLR0917
     ctx: click.Context,
     tenant_id: str,
     client_id: str,

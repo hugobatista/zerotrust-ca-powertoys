@@ -1,4 +1,6 @@
+import json
 import logging
+import sys
 from typing import Callable
 from msal import PublicClientApplication, ConfidentialClientApplication
 
@@ -9,7 +11,7 @@ _default_scopes = ["https://graph.microsoft.com/.default"]
 _logger = logging.getLogger(__name__)
 
 
-def acquire_token(
+def acquire_token(  # noqa: PLR0917
     tenant_id: str = _common_tenant_id,
     client_id: str = _default_client_id,
     scopes: list[str] = _default_scopes,
@@ -28,8 +30,6 @@ def acquire_token(
     4. interactive
     """
     if device_code:
-        import sys
-
         _logger.debug("Acquiring token using device code flow")
         access_token = acquire_token_by_device_flow(
             sys.stderr.write,
@@ -150,8 +150,6 @@ def acquire_token_by_device_flow(
     scopes: list[str] = _default_scopes,
 ) -> str:
     """Acquire an access token using the device flow"""
-    import json
-
     if not client_id:
         client_id = _default_client_id
     if not tenant_id:
@@ -162,7 +160,8 @@ def acquire_token_by_device_flow(
     app = PublicClientApplication(client_id=client_id, authority=f"https://login.microsoftonline.com/{tenant_id}")
     flow = app.initiate_device_flow(scopes=scopes)
     if "user_code" not in flow:
-        raise ValueError("Fail to create device flow. Err: %s" % json.dumps(flow, indent=4))
+        msg = f"Fail to create device flow. Err: {json.dumps(flow, indent=4)}"
+        raise ValueError(msg)
     stdout_callback(flow["message"])
     stdout_flush()
 
