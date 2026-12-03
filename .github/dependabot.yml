@@ -6,13 +6,15 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 3
     groups:
-      python-dependencies:
+      minor-and-patch:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 2
     groups:
-      github-actions:
+      minor-and-patch:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
