@@ -149,6 +149,6 @@ def test_replace_guids_with_attrs_and_replace_attrs_with_guids(access_token: str
             assert data[0]["conditions"]["applications"]["includeApplications"]
             assert "includeApplicationNames" not in data[0]["conditions"]["applications"]
             assert data[0]["conditions"]["applications"]["excludeApplications"]
-            assert (
-                "excludeApplicationNames" not in data[0]["conditions"]["applications"]
-            ), "excludeApplicationNames should not be in the output file"
+            assert "excludeApplicationNames" not in data[0]["conditions"]["applications"], (
+                "excludeApplicationNames should not be in the output file"
+            )

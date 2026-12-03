@@ -25,9 +25,9 @@ def assert_valid_output_file(output_file):
         # check if file contains the expected data
         # check if value is a single policy or is a list with a policy
 
-        assert "displayName" in data or (
-            isinstance(data, list) and len(data) > 0 and "displayName" in data[0]
-        ), "The output file does not contain the expected data"
+        assert "displayName" in data or (isinstance(data, list) and len(data) > 0 and "displayName" in data[0]), (
+            "The output file does not contain the expected data"
+        )
 
 
 def _remove_entities(entity_api: EntityAPI, display_names: list[str]):

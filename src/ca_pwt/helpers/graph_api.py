@@ -109,8 +109,7 @@ class EntityAPI(ABC):
                     retry_after = _THROTTLING_RETRY_AFTER_DEFAULT
                 # log the throttling error
                 self._logger.warning(
-                    f"Throttling error: {response.status_code}  {response.text}. "
-                    f"Retrying in {retry_after} seconds..."
+                    f"Throttling error: {response.status_code}  {response.text}. Retrying in {retry_after} seconds..."
                 )
                 # wait for the specified number of seconds
                 time.sleep(retry_after)
