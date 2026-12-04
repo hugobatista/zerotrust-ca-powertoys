@@ -17,6 +17,7 @@ jobs:
   output_debug_info:
     name: Output debug info
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
 
     - name: Get current date and time
@@ -32,6 +33,7 @@ jobs:
   build_and_publish:
     name: Build artifacts and publish to pyPi
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       id-token: write
       contents: write

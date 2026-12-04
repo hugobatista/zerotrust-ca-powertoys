@@ -16,6 +16,7 @@ jobs:
   create_draft_release:
     name: Creates a draft release with version number as title
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       id-token: write
       contents: write

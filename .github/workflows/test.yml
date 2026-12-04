@@ -21,11 +21,16 @@ run-name: ${{ github.ref_name }} -> Test (
   )
 
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   lint:
 
     name: Runs unit tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Get current date and time

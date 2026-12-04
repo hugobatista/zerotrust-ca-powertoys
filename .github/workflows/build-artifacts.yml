@@ -15,6 +15,7 @@ jobs:
   build:
     name: Build artifacts
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       id-token: write
       contents: write
