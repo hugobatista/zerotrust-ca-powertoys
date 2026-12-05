@@ -7,7 +7,7 @@ name = "ca-pwt"
 dynamic = ["version"]
 description = 'CA-PowerToys is a set of tools to help you manage Conditional Access policies. It is a command line tool that can be used to export, import, and clean up Conditional Access policies and associated Groups'
 readme = "README.md"
-requires-python = ">=3.7"
+requires-python = ">=3.12"
 license = "MIT"
 keywords = ["azure", "entraid", "conditional-access", "policies", "azure-ad", "microsoft", "policy-as-code"]
 authors = [
@@ -22,11 +22,8 @@ classifiers = [
   "Intended Audience :: Developers",
   "Development Status :: 4 - Beta",
   "Programming Language :: Python",
-  "Programming Language :: Python :: 3.7",
-  "Programming Language :: Python :: 3.8",
-  "Programming Language :: Python :: 3.9",
-  "Programming Language :: Python :: 3.10",
-  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: Implementation :: CPython",
   "Programming Language :: Python :: Implementation :: PyPy",
 ]
@@ -74,7 +71,7 @@ cov = [
 ]
 
 [[tool.hatch.envs.all.matrix]]
-python = ["3.7", "3.8", "3.9", "3.10", "3.11"]
+python = ["3.12", "3.13"]
 
 [tool.hatch.envs.lint]
 detached = true
@@ -100,13 +97,14 @@ all = [
 ]
 
 [tool.black]
-target-version = ["py37"]
 line-length = 120
 skip-string-normalization = true
 
 [tool.ruff]
-target-version = "py37"
+# target-version is omitted: Ruff infers it from requires-python.
 line-length = 120
+
+[tool.ruff.lint]
 select = [
   "A",
   "ARG",
@@ -151,13 +149,13 @@ unfixable = [
   "F401",
 ]
 
-[tool.ruff.isort]
+[tool.ruff.lint.isort]
 known-first-party = ["ca_pwt"]
 
-[tool.ruff.flake8-tidy-imports]
+[tool.ruff.lint.flake8-tidy-imports]
 ban-relative-imports = "all"
 
-[tool.ruff.per-file-ignores]
+[tool.ruff.lint.per-file-ignores]
 # Tests can use magic values, assertions, and relative imports
 "tests/**/*" = ["PLR2004", "S101", "TID252"]
 

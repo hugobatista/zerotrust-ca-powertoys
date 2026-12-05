@@ -25,8 +25,8 @@ jobs:
     - name: Get current date and time
       id: datetime
       run: |
-        datetime=$(date +'%Y-%m-%dT%H-%M-%SZ')
-        echo "datetime=$datetime" >> $GITHUB_OUTPUT
+        datetime="$(date +'%Y-%m-%dT%H-%M-%SZ')"
+        echo "datetime=${datetime}" >> "$GITHUB_OUTPUT"
 
     - name: Display Run Name
       run: echo ${{ steps.datetime.outputs.datetime }}
@@ -34,10 +34,10 @@ jobs:
     - name: Checkout
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     
-    - name: Set up Python 3.11
+    - name: Set up Python
       uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
-        python-version: 3.11
+        python-version-file: .python-version
     
     - name: Update pip and install hatch
       run: |
@@ -47,8 +47,8 @@ jobs:
     - name: Get version
       id: get_version
       run: |
-        export version=$(hatch version)
-        echo "version=$version" >> $GITHUB_OUTPUT
+        version="$(hatch version)"
+        echo "version=${version}" >> "$GITHUB_OUTPUT"
       
     #validates that the version is a valid semver
     - name: Validate version

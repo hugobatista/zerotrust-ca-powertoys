@@ -68,19 +68,6 @@
       "internalChecksFilter": "none"
     },
     {
-      "matchDatasources": [
-        "docker"
-      ],
-      "matchPackageNames": [
-        "python"
-      ],
-      "matchUpdateTypes": [
-        "major",
-        "minor"
-      ],
-      "enabled": false
-    },
-    {
       "matchDepTypes": [
         "devDependencies",
         "dependency-groups"
@@ -147,6 +134,41 @@
       "groupName": "security updates",
       "dependencyDashboardApproval": false,
       "minimumReleaseAge": null
+    },
+    {
+      "description": "Python runtime: bump to the latest; requires-python follows in the same group",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "python"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ],
+      "groupName": "Python runtime",
+      "automerge": false,
+      "labels": [
+        "dependencies",
+        "python-runtime"
+      ]
+    },
+    {
+      "description": "Bump requires-python together with the Python runtime",
+      "matchDatasources": [
+        "python-version"
+      ],
+      "matchDepTypes": [
+        "requires-python"
+      ],
+      "rangeStrategy": "bump",
+      "groupName": "Python runtime",
+      "automerge": false,
+      "labels": [
+        "dependencies",
+        "python-runtime"
+      ]
     }
   ],
   "platformAutomerge": true,

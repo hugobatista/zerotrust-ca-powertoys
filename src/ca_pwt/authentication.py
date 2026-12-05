@@ -1,7 +1,7 @@
 import json
 import logging
 import sys
-from typing import Callable
+from collections.abc import Callable
 from msal import PublicClientApplication, ConfidentialClientApplication
 
 _common_tenant_id = "common"

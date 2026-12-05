@@ -10,7 +10,7 @@ from ca_pwt.directory_roles import (
     _BUILTIN_ROLES_NAME_ID,
 )
 from ca_pwt.applications import ServicePrincipalsAPI, _BUILTIN_APPS_ID_NAME, _BUILTIN_APPS_NAME_ID
-from typing import Callable
+from collections.abc import Callable
 from ca_pwt.helpers.graph_api import APIResponse
 from copy import deepcopy
 

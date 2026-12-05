@@ -2,7 +2,8 @@ import click
 import logging
 import sys
 from ca_pwt.authentication import acquire_token
-from typing import Callable, Any
+from typing import Any
+from collections.abc import Callable
 from ca_pwt.policies import (
     load_policies,
     save_policies,

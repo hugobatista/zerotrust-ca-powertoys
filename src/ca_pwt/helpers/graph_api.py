@@ -3,7 +3,8 @@ import logging
 import time
 from abc import ABC, abstractmethod
 from enum import StrEnum
-from typing import Any, Callable
+from typing import Any
+from collections.abc import Callable
 from requests.models import Response
 from ca_pwt.helpers.utils import assert_condition
 
