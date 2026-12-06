@@ -136,7 +136,27 @@
       "minimumReleaseAge": null
     },
     {
-      "description": "Python runtime: atomic runtime + requires-python update; no age gate because the datasources have different timestamps; never automerged",
+      "description": "Python Docker digest: automerge after the 5-day age gate",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "python"
+      ],
+      "matchUpdateTypes": [
+        "digest"
+      ],
+      "groupName": "Python runtime patches",
+      "minimumReleaseAge": "5 days",
+      "automerge": true,
+      "rebaseWhen": "behind-base-branch",
+      "labels": [
+        "dependencies",
+        "python-runtime"
+      ]
+    },
+    {
+      "description": "Python runtime: latest supported stable; manual merge after the age gate",
       "matchDatasources": [
         "docker"
       ],
@@ -152,25 +172,7 @@
       "labels": [
         "dependencies",
         "python-runtime"
-      ],
-      "minimumReleaseAge": null
-    },
-    {
-      "description": "Bump requires-python with the runtime; same atomic group and no age gate; never automerged",
-      "matchDatasources": [
-        "python-version"
-      ],
-      "matchDepTypes": [
-        "requires-python"
-      ],
-      "rangeStrategy": "bump",
-      "groupName": "Python runtime",
-      "automerge": false,
-      "labels": [
-        "dependencies",
-        "python-runtime"
-      ],
-      "minimumReleaseAge": null
+      ]
     }
   ],
   "platformAutomerge": true,
