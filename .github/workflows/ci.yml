@@ -105,6 +105,7 @@ jobs:
         run: |
           uv venv --python "$PYTHON_FLOOR" .venv-floor
           uv pip install --python .venv-floor/bin/python . pytest
+          .venv-floor/bin/ca-pwt --help >/dev/null
           .venv-floor/bin/pytest --log-level DEBUG \
             --tenant_id "${{ vars.TEST_TENANT_ID }}" \
             --client_id "${{ vars.TEST_CLIENT_ID }}" \
@@ -117,6 +118,7 @@ jobs:
         run: |
           uv venv --python "$PYTHON_RUNTIME" .venv-runtime
           uv pip install --python .venv-runtime/bin/python . pytest
+          .venv-runtime/bin/ca-pwt --help >/dev/null
           .venv-runtime/bin/pytest --log-level DEBUG \
             --tenant_id "${{ vars.TEST_TENANT_ID }}" \
             --client_id "${{ vars.TEST_CLIENT_ID }}" \
