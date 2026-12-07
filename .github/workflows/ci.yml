@@ -71,6 +71,21 @@ jobs:
       - name: Lint with mypy
         run: mypy src --ignore-missing-imports
 
+      - name: Build wheel
+        run: |
+          rm -f dist/*.whl
+          python -m pip install hatch
+          hatch build -t wheel
+
+      - name: Install wheel in a clean venv
+        run: |
+          python -m venv "$RUNNER_TEMP/smoke"
+          "$RUNNER_TEMP/smoke/bin/pip" install dist/*.whl
+
+      - name: Smoke test installed package
+        run: |
+          "$RUNNER_TEMP/smoke/bin/ca-pwt" --help
+
 # TEMPORARILY DISABLED: the integration test job needs a valid Azure tenant.
 # TEST_TENANT_ID still points to an expired/invalid tenant and the old test
 # workflow has been failing since 2026-11-05. Re-enable this job and restore
