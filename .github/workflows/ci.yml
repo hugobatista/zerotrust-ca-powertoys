@@ -120,3 +120,51 @@ jobs:
       - name: Smoke test installed package
         run: |
           "$RUNNER_TEMP/smoke/bin/ca-pwt" --help
+
+      # The Azure integration tests remain disabled until TEST_TENANT_ID,
+      # TEST_CLIENT_ID and TEST_CLIENT_SECRET point at a valid tenant.
+      # Uncomment the steps below (and the uv setup) when that is fixed.
+      #
+      # - name: Resolve Python versions
+      #   run: |
+      #     floor=$(python - <<'PY'
+      #     import re
+      #     import tomllib
+      #
+      #     with open("pyproject.toml", "rb") as f:
+      #         spec = tomllib.load(f)["project"]["requires-python"]
+      #     match = re.search(r">=\s*(\d+\.\d+)", spec)
+      #     if not match:
+      #         raise SystemExit("requires-python must contain >=X.Y")
+      #     print(match.group(1))
+      #     PY
+      #     )
+      #     runtime=$(cat .python-version 2>/dev/null || echo "$floor")
+      #     echo "PYTHON_FLOOR=$floor" >> "$GITHUB_ENV"
+      #     echo "PYTHON_RUNTIME=$runtime" >> "$GITHUB_ENV"
+      #
+      # - name: Install uv
+      #   uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      #
+      # - name: Test (floor)
+      #   run: |
+      #     uv venv --python "$PYTHON_FLOOR" .venv-floor
+      #     uv pip install --python .venv-floor/bin/python . pytest
+      #     .venv-floor/bin/ca-pwt --help >/dev/null
+      #     .venv-floor/bin/pytest --log-level DEBUG \
+      #       --tenant_id "${{ vars.TEST_TENANT_ID }}" \
+      #       --client_id "${{ vars.TEST_CLIENT_ID }}" \
+      #       --client_secret "${{ secrets.TEST_CLIENT_SECRET }}" tests
+      #
+      # - name: Test (runtime)
+      #   if: env.PYTHON_RUNTIME != env.PYTHON_FLOOR
+      #   env:
+      #     UV_PYTHON_PREFERENCE: only-managed
+      #   run: |
+      #     uv venv --python "$PYTHON_RUNTIME" .venv-runtime
+      #     uv pip install --python .venv-runtime/bin/python . pytest
+      #     .venv-runtime/bin/ca-pwt --help >/dev/null
+      #     .venv-runtime/bin/pytest --log-level DEBUG \
+      #       --tenant_id "${{ vars.TEST_TENANT_ID }}" \
+      #       --client_id "${{ vars.TEST_CLIENT_ID }}" \
+      #       --client_secret "${{ secrets.TEST_CLIENT_SECRET }}" tests
