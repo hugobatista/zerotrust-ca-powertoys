@@ -84,6 +84,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Resolve Python floor
+        id: floor
         run: |
           floor=$(python - <<'PY'
           import re
@@ -97,23 +98,24 @@ jobs:
           print(match.group(1))
           PY
           )
-          echo "PYTHON_FLOOR=$floor" >> "$GITHUB_ENV"
+          echo "version=$floor" >> "$GITHUB_OUTPUT"
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          version-file: pyproject.toml
-          enable-cache: true
+          python-version: ${{ steps.floor.outputs.version }}
 
       - name: Build wheel
         run: |
           rm -f dist/*.whl
-          uv build --wheel
+          python -m pip install --upgrade pip
+          python -m pip install hatch
+          hatch build -t wheel
 
       - name: Install wheel in a clean venv
         run: |
-          uv venv --python "$PYTHON_FLOOR" "$RUNNER_TEMP/smoke"
-          uv pip install --python "$RUNNER_TEMP/smoke/bin/python" dist/*.whl
+          python -m venv "$RUNNER_TEMP/smoke"
+          "$RUNNER_TEMP/smoke/bin/pip" install dist/*.whl
 
       - name: Smoke test installed package
         run: |
