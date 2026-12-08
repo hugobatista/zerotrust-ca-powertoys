@@ -32,27 +32,17 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Resolve Python floor
-        id: floor
-        run: |
-          floor=$(python - <<'PY'
-          import re
-          import tomllib
-
-          with open("pyproject.toml", "rb") as f:
-              spec = tomllib.load(f)["project"]["requires-python"]
-          match = re.search(r">=\s*(\d+\.\d+)", spec)
-          if not match:
-              raise SystemExit("requires-python must contain >=X.Y")
-          print(match.group(1))
-          PY
-          )
-          echo "version=$floor" >> "$GITHUB_OUTPUT"
+      - name: Resolve Python versions
+        id: python
+        uses: hugobatista/github-actions/resolve-python@8671e59603ac685ea502f62c1860c27aab449e6d # v0.1.0
+        with:
+          pyproject-path: pyproject.toml
+          python-version-file: .python-version
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: ${{ steps.floor.outputs.version }}
+          python-version: ${{ steps.python.outputs.floor }}
 
       - name: Install dependencies
         run: |
@@ -83,27 +73,17 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Resolve Python floor
-        id: floor
-        run: |
-          floor=$(python - <<'PY'
-          import re
-          import tomllib
-
-          with open("pyproject.toml", "rb") as f:
-              spec = tomllib.load(f)["project"]["requires-python"]
-          match = re.search(r">=\s*(\d+\.\d+)", spec)
-          if not match:
-              raise SystemExit("requires-python must contain >=X.Y")
-          print(match.group(1))
-          PY
-          )
-          echo "version=$floor" >> "$GITHUB_OUTPUT"
+      - name: Resolve Python versions
+        id: python
+        uses: hugobatista/github-actions/resolve-python@8671e59603ac685ea502f62c1860c27aab449e6d # v0.1.0
+        with:
+          pyproject-path: pyproject.toml
+          python-version-file: .python-version
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: ${{ steps.floor.outputs.version }}
+          python-version: ${{ steps.python.outputs.floor }}
 
       - name: Build wheel
         run: |
@@ -121,20 +101,14 @@ jobs:
         run: |
           "$RUNNER_TEMP/smoke/bin/ca-pwt" --help
 
-      - name: Resolve Python runtime
-        id: runtime
-        run: |
-          runtime=$(cat .python-version 2>/dev/null || echo "${{ steps.floor.outputs.version }}")
-          echo "version=$runtime" >> "$GITHUB_OUTPUT"
-
       - name: Set up Python runtime
-        if: steps.runtime.outputs.version != steps.floor.outputs.version
+        if: steps.python.outputs.runtime != steps.python.outputs.floor
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: ${{ steps.runtime.outputs.version }}
+          python-version: ${{ steps.python.outputs.runtime }}
 
       - name: Smoke test installed package (runtime)
-        if: steps.runtime.outputs.version != steps.floor.outputs.version
+        if: steps.python.outputs.runtime != steps.python.outputs.floor
         run: |
           python -m venv "$RUNNER_TEMP/smoke-runtime"
           "$RUNNER_TEMP/smoke-runtime/bin/pip" install dist/*.whl
