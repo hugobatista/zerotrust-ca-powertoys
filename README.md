@@ -29,7 +29,7 @@ One of the key features of CA-PowerToys is the ability to export CA Policies in 
 A set of sample policies can be found in the [Zero Trust Conditional Access Policies](https://go.hugobatista.com/gh/zerotrust-ca-policies) repository. These policies are based on the samples available at https://github.com/microsoft/ConditionalAccessforZeroTrustResources and the [recommended guidelines](https://docs.microsoft.com/en-us/azure/architecture/guide/security/conditional-access-zero-trust?msclkid=d1768a34ceda11ec9b6c8f244f8d05bd) and can be used as a starting point to implement a Zero Trust strategy in your organization.
 
 ## Installation
-CA-PowerToys is a command line tool that can be used in Windows, Linux, and MacOS. It is written in Python and can be used as a module or as a standalone tool, as long as you have Python 3.12+ installed (runtime pinned in `.python-version`) or Docker.
+CA-PowerToys is a command line tool that can be used in Windows, Linux, and MacOS. It is written in Python and can be used as a module or as a standalone tool, as long as you have Python installed (see `pyproject.toml` for the supported floor; runtime pinned in `.python-version`) or Docker.
 
 ### pip
 To install it, you can use pip:
