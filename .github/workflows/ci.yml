@@ -73,7 +73,7 @@ jobs:
 
   # The Azure integration tests remain disabled until TEST_TENANT_ID,
   # TEST_CLIENT_ID and TEST_CLIENT_SECRET point at a valid tenant.
-  # This job keeps the package smoke gate alive in the meantime.
+  # This job keeps the floor and runtime package smoke gates alive in the meantime.
   test:
     name: test
     runs-on: ubuntu-latest
@@ -120,6 +120,25 @@ jobs:
       - name: Smoke test installed package
         run: |
           "$RUNNER_TEMP/smoke/bin/ca-pwt" --help
+
+      - name: Resolve Python runtime
+        id: runtime
+        run: |
+          runtime=$(cat .python-version 2>/dev/null || echo "${{ steps.floor.outputs.version }}")
+          echo "version=$runtime" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python runtime
+        if: steps.runtime.outputs.version != steps.floor.outputs.version
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ steps.runtime.outputs.version }}
+
+      - name: Smoke test installed package (runtime)
+        if: steps.runtime.outputs.version != steps.floor.outputs.version
+        run: |
+          python -m venv "$RUNNER_TEMP/smoke-runtime"
+          "$RUNNER_TEMP/smoke-runtime/bin/pip" install dist/*.whl
+          "$RUNNER_TEMP/smoke-runtime/bin/ca-pwt" --help
 
       # The Azure integration tests remain disabled until TEST_TENANT_ID,
       # TEST_CLIENT_ID and TEST_CLIENT_SECRET point at a valid tenant.
