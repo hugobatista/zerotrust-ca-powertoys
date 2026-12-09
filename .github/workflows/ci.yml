@@ -64,6 +64,12 @@ jobs:
   # The Azure integration tests remain disabled until TEST_TENANT_ID,
   # TEST_CLIENT_ID and TEST_CLIENT_SECRET point at a valid tenant.
   # This job keeps the floor and runtime package smoke gates alive in the meantime.
+
+      - name: Actionlint
+        uses: hugobatista/github-actions/actionlint@v0.2.0 # v0.2.0
+        with:
+          # renovate: datasource=github-releases depName=rhysd/actionlint
+          actionlint-version: 1.7.12
   test:
     name: test
     runs-on: ubuntu-latest
