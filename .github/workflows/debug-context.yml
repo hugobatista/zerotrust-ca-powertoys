@@ -24,7 +24,9 @@ jobs:
           echo "datetime=${datetime}" >> "$GITHUB_OUTPUT"
 
       - name: Display Run Name
-        run: echo ${{ steps.datetime.outputs.datetime }}
+        env:
+          DATETIME: ${{ steps.datetime.outputs.datetime }}
+        run: echo "$DATETIME"
 
       - name: Dump env
         run: env | sort
